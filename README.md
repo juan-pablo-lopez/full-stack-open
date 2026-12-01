@@ -125,7 +125,7 @@ The repository intentionally follows the structure recommended by the course so 
   * Styled components
   * Exercises
 
-* [ ] **Part 6: Advanced state management `NEXT`**
+* [ ] **Part 6: Advanced state management `IN PROGRESS`**
 
   * Flux architecture
   * Redux
@@ -133,7 +133,7 @@ The repository intentionally follows the structure recommended by the course so 
   * React Query / server state
   * Exercises
 
-* [ ] **Part 7: React router, custom hooks and more `PLANNED`**
+* [ ] **Part 7: React router, custom hooks and more `NEXT`**
 
   * Custom hooks
   * Vite
@@ -143,10 +143,9 @@ The repository intentionally follows the structure recommended by the course so 
   * Class components
   * Exercises
 
-<!--
 ### Extensions
 
-* [ ] **Part 8: GraphQL**
+* [ ] **Part 8: GraphQL `PLANNED`**
 
   * GraphQL
   * Apollo Server
@@ -155,6 +154,7 @@ The repository intentionally follows the structure recommended by the course so 
   * Subscriptions
   * Exercises
 
+<!--
 * [ ] **Part 9: TypeScript**
 
   * TypeScript fundamentals
