@@ -4,6 +4,13 @@ const App = () => {
   const anecdotes = useAnecdotes()
   const anecdotesActions = useAnecdotesActions()
 
+  const addAnecdote = (e) => {    
+    e.preventDefault()    
+    const content = e.target.anecdoteContent.value  
+    anecdotesActions.add(content)
+    e.target.reset()  
+  }
+
   const vote = (id) => {
     console.log("Vote", id)
     anecdotesActions.vote(id)
@@ -22,9 +29,9 @@ const App = () => {
         </div>
       ))}
       <h2>create new</h2>
-      <form>
+      <form onSubmit={addAnecdote}>
         <div>
-          <input data-testid="new" />
+          <input name="anecdoteContent" />
         </div>
         <button>create</button>
       </form>

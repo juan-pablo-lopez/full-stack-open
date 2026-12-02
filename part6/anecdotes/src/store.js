@@ -37,6 +37,18 @@ const processVote = (state, votedAnecdoteId) => {
   return updatedState
 }
 
+const addAnecdote = (state, content) => {
+  console.log("Adding anecdote")
+  const newAnecdote = asObject(content)
+
+  const updatedState = {
+    ...state,
+    anecdotes: state.anecdotes.concat(newAnecdote)
+  }
+
+  return updatedState
+}
+
 const asObject = anecdote => ({
   content: anecdote,
   id: getId(),
@@ -48,7 +60,8 @@ const useAnecdoteStore = create((set) => ({
   maxValue: 0,
   maxVoted: -1,
   actions: {
-    vote: (selected) => set(state => processVote(state, selected))
+    vote: (selected) => set(state => processVote(state, selected)),
+    add: (content) => set(state => addAnecdote(state, content))
   },
 }))
 
