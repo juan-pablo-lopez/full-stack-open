@@ -1,4 +1,3 @@
-
 import { create } from 'zustand'
 
 const anecdotesAtStart = [
@@ -12,6 +11,32 @@ const anecdotesAtStart = [
 
 const getId = () => (100000 * Math.random()).toFixed(0)
 
+const processVote = (state, votedAnecdoteId) => {
+  console.log("Processing vote for id: ", votedAnecdoteId)
+  const votedAnecdote = state.anecdotes.find(a => a.id === votedAnecdoteId)
+  const votedAnecdoteNewVotes = votedAnecdote.votes + 1
+  const updatedVotedAnecdote = {
+    ...votedAnecdote,
+    votes: votedAnecdote.votes + 1
+  }
+
+  const updatedAnecdotes = state.anecdotes.map(anecdote => anecdote.id === updatedVotedAnecdote.id ? updatedVotedAnecdote : anecdote)
+
+  const isNewMaximum = votedAnecdoteNewVotes > state.maxValue
+  const maxValue = isNewMaximum ? votedAnecdoteNewVotes : state.maxValue
+  const maxVoted = isNewMaximum ? votedAnecdoteId : state.maxVoted
+
+  const updatedState = {
+    anecdotes: updatedAnecdotes,
+    maxValue: maxValue,
+    maxVoted: maxVoted
+  }
+
+  console.log("Processed vote ", updatedState)
+
+  return updatedState
+}
+
 const asObject = anecdote => ({
   content: anecdote,
   id: getId(),
@@ -20,7 +45,12 @@ const asObject = anecdote => ({
 
 const useAnecdoteStore = create((set) => ({
   anecdotes: anecdotesAtStart.map(asObject),
-  actions: {},
+  maxValue: 0,
+  maxVoted: -1,
+  actions: {
+    vote: (selected) => set(state => processVote(state, selected))
+  },
 }))
 
 export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes)
+export const useAnecdotesActions = () => useAnecdoteStore((state) => state.actions)
