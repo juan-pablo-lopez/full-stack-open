@@ -1,12 +1,12 @@
 import { useAnecdotesActions } from "../store"
 
 const AnecdoteForm = () => {
-  const anecdotesActions = useAnecdotesActions()
+  const { add } = useAnecdotesActions()
 
-  const addAnecdote = (e) => {    
+  const addAnecdote = async (e) => {    
     e.preventDefault()    
-    const content = e.target.anecdoteContent.value  
-    anecdotesActions.add(content)
+    const content = e.target.anecdoteContent.value
+    await add(content)
     e.target.reset()  
   }
 

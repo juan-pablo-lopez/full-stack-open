@@ -3,11 +3,7 @@ import Filter from "./Filter"
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes().toSorted((a, b) => b.votes - a.votes)
-  const anecdotesActions = useAnecdotesActions()
-
-  const vote = (id) => {
-    anecdotesActions.vote(id)
-  }
+  const { vote } = useAnecdotesActions()
 
   return (
     <>
