@@ -9,7 +9,7 @@ const Filter = () => {
 
   return (
     <div style={{ marginBottom: 10 }}>
-      Filter <input onChange={handleChange} />
+      Filter <input data-testid="filter" onChange={handleChange} />
     </div>
   )
 }

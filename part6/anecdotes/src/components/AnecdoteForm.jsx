@@ -6,7 +6,7 @@ const AnecdoteForm = () => {
 
   const addAnecdote = async (e) => {    
     e.preventDefault()    
-    const content = e.target.anecdoteContent.value
+    const content = e.target.anecdote.value
     await add(content)
     setNotification(`Adding anecdote: '${content}'`)
     setTimeout(() => {setNotification(null)}, 5000);
@@ -18,7 +18,7 @@ const AnecdoteForm = () => {
       <h2>Create New</h2>
       <form onSubmit={addAnecdote}>
         <div>
-          <input name="anecdoteContent" />
+          <input name="anecdote" />
         </div>
         <button>create</button>
       </form>

@@ -13,7 +13,7 @@ const Notification = () => {
   return (
     <>
       { notification && notification.trim() !== "" && (
-        <div style={style}>{ notification }</div>
+        <div data-testid="notification" style={style}>{ notification }</div>
       )}
     </>
   )

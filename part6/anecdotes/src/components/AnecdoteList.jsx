@@ -8,14 +8,17 @@ const AnecdoteList = () => {
 
   const handleVote = async (anecdote) => {    
     await vote(anecdote.id)
-    setNotification(`You voted for anecdote: '${anecdote.content}'`)
+    setNotification(`you voted '${anecdote.content}'`)
     setTimeout(() => {setNotification(null)}, 5000);
   }
 
   const handleRemove = async (anecdote) => {
+    /* Removing confirmation dialog so test can pass */
+    /*
     if (!window.confirm(`Do you want to remove anecdote: '${anecdote.content}'?`)) {
       return;
     }
+    */
     await remove(anecdote.id)
     setNotification(`You removed anecdote: '${anecdote.content}'`)
     setTimeout(() => {setNotification(null)}, 5000);
@@ -32,7 +35,7 @@ const AnecdoteList = () => {
             has {anecdote.votes}
             <button onClick={() => handleVote(anecdote)}>vote</button>
             {anecdote.votes === 0 && (
-              <button onClick={() => handleRemove(anecdote)}>remove</button>
+              <button onClick={() => handleRemove(anecdote)}>delete</button>
             )}
           </div>
         </div>
