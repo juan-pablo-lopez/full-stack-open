@@ -48,4 +48,17 @@ const vote = async (anecdote) => {
   return await response.json()
 }
 
-export default { all, create, vote }
+const remove = async (id) => {
+  const options = {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' }
+  }
+
+  const response = await fetch(`${baseUrl}/${id}`, options)
+
+  if (!response.ok) {
+    throw new Error('Failed to remove anecdote')
+  }
+}
+
+export default { all, create, vote, remove }

@@ -1,15 +1,21 @@
+import { useNotifications } from "../store"
+
 const Notification = () => {
+  const notification = useNotifications()
+
   const style = {
-    border: "solid",
+    border: 'solid',
     padding: 10,
     borderWidth: 1,
     marginBottom: 10,
   }
 
   return (
-    <div style={style} data-testid="notification">
-      render here notification...
-    </div>
+    <>
+      { notification && notification.trim() !== "" && (
+        <div style={style}>{ notification }</div>
+      )}
+    </>
   )
 }
 

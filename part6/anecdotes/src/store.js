@@ -20,6 +20,18 @@ const processVote = (state, votedAnecdoteId, updatedVotedAnecdote) => {
   }
 }
 
+const processRemove = (state, removedAnecdoteId) => {
+  console.log("Removing anecdote with id:", removedAnecdoteId)
+  const updatedAnecdotes = state.anecdotes.filter(
+    anecdote => anecdote.id !== removedAnecdoteId
+  )
+
+  return {
+    ...state,
+    anecdotes: updatedAnecdotes
+  }
+}
+
 const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   maxValue: 0,
@@ -42,6 +54,10 @@ const useAnecdoteStore = create((set, get) => ({
 
       set(state => processVote(state, selected, updatedVotedAnecdote))
     },
+    remove: async (selected) => {
+      await anecdoteService.remove(selected)
+      set(state => processRemove(state, selected))
+    },
     setFilter: value => set(() => ({ filter: value }))
   }
 }))
@@ -54,3 +70,15 @@ export const useAnecdotes = () => {
 }
 
 export const useAnecdotesActions = () => useAnecdoteStore((state) => state.actions)
+
+const useNotificationsStore = create((set) => ({
+  notification: '',
+  actions: {
+    setNotification: value => set(() => ({
+      notification: value
+    }))
+  }
+}))
+
+export const useNotifications = () => useNotificationsStore((state) => state.notification)
+export const useNotificationsActions = () => useNotificationsStore((state) => state.actions)

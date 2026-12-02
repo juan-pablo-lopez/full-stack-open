@@ -1,9 +1,25 @@
-import { useAnecdotes, useAnecdotesActions } from "../store"
+import { useAnecdotes, useAnecdotesActions, useNotificationsActions } from "../store"
 import Filter from "./Filter"
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes().toSorted((a, b) => b.votes - a.votes)
-  const { vote } = useAnecdotesActions()
+  const { vote, remove } = useAnecdotesActions()
+  const { setNotification } = useNotificationsActions()
+
+  const handleVote = async (anecdote) => {    
+    await vote(anecdote.id)
+    setNotification(`You voted for anecdote: '${anecdote.content}'`)
+    setTimeout(() => {setNotification(null)}, 5000);
+  }
+
+  const handleRemove = async (anecdote) => {
+    if (!window.confirm(`Do you want to remove anecdote: '${anecdote.content}'?`)) {
+      return;
+    }
+    await remove(anecdote.id)
+    setNotification(`You removed anecdote: '${anecdote.content}'`)
+    setTimeout(() => {setNotification(null)}, 5000);
+  }
 
   return (
     <>
@@ -14,7 +30,10 @@ const AnecdoteList = () => {
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
-            <button onClick={() => vote(anecdote.id)}>vote</button>
+            <button onClick={() => handleVote(anecdote)}>vote</button>
+            {anecdote.votes === 0 && (
+              <button onClick={() => handleRemove(anecdote)}>remove</button>
+            )}
           </div>
         </div>
       ))}
