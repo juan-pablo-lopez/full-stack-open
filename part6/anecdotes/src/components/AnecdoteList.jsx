@@ -1,7 +1,7 @@
 import { useAnecdotes, useAnecdotesActions } from "../store"
 
 const AnecdoteList = () => {
-  const anecdotes = useAnecdotes()
+  const anecdotes = useAnecdotes().toSorted((a, b) => b.votes - a.votes)
   const anecdotesActions = useAnecdotesActions()
 
   const vote = (id) => {
