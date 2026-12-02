@@ -32,8 +32,6 @@ const processVote = (state, votedAnecdoteId) => {
     maxVoted: maxVoted
   }
 
-  console.log("Processed vote ", updatedState)
-
   return updatedState
 }
 
@@ -59,11 +57,19 @@ const useAnecdoteStore = create((set) => ({
   anecdotes: anecdotesAtStart.map(asObject),
   maxValue: 0,
   maxVoted: -1,
+  filter: '',
   actions: {
     vote: (selected) => set(state => processVote(state, selected)),
-    add: (content) => set(state => addAnecdote(state, content))
-  },
+    add: (content) => set(state => addAnecdote(state, content)),
+    setFilter: value => set(() => ({ filter: value }))
+  }
 }))
 
-export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes)
+export const useAnecdotes = () => {
+  const anecdotes = useAnecdoteStore((state) => state.anecdotes)
+  const filter = useAnecdoteStore((state) => state.filter)
+
+  return anecdotes.filter(a => a.content.indexOf(filter) != -1)
+}
+
 export const useAnecdotesActions = () => useAnecdoteStore((state) => state.actions)
