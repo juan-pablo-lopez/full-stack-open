@@ -1,16 +1,12 @@
-# React + Vite
+# Query Anecdotes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project includes **Exercises 4.19 -> 4.22 and 4.24 -> 4.26 from Part 6**:
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+4. React Query, Context API
+   19. Query Anecdotes, step 1
+   20. Query Anecdotes, step 2
+   21. Query Anecdotes, step 3
+   22. Query Anecdotes, step 4
+   24. Query Anecdotes, step 5
+   25. Query Anecdotes, step 6
+   26. Query Anecdotes, step 7

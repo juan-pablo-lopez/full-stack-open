@@ -1,6 +1,6 @@
 # Anecdotes
 
-This project includes **Exercises 2.3 to 2.6 from Part 6**:
+This project includes **Exercises 2.3 -> 2.6 from Part 6**:
 
 2. Flux-architecture and Zustand
    3. Anecdotes, step 1
@@ -10,7 +10,7 @@ This project includes **Exercises 2.3 to 2.6 from Part 6**:
 
 ---
 
-This project includes code for **Exercises 3.7 to 3.12, and 3.17 from Part 6**:
+This project includes code for **Exercises 3.7 -> 3.12, and 3.14 -> 3.17 from Part 6**:
 
 3. Complex state, fetch, testing
    7. Anecdotes, step 5
