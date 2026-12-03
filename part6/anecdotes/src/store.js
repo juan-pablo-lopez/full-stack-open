@@ -66,10 +66,11 @@ export const useAnecdotes = () => {
   const anecdotes = useAnecdoteStore((state) => state.anecdotes)
   const filter = useAnecdoteStore((state) => state.filter)
 
-  return anecdotes.filter(a => a.content.indexOf(filter) != -1)
+  return anecdotes.filter(a => a.content.indexOf(filter) !== -1)
 }
 
 export const useAnecdotesActions = () => useAnecdoteStore((state) => state.actions)
+export default useAnecdoteStore
 
 const useNotificationsStore = create((set) => ({
   notification: '',
