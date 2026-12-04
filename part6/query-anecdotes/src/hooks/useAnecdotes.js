@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { all, create } from '../requests/anecdotes'
+import { all, create, vote } from '../requests/anecdotes'
 
 export const useAnecdotes = () => {
   const queryClient = useQueryClient()
@@ -19,6 +19,13 @@ export const useAnecdotes = () => {
     }
   })
 
+  const voteAnecdoteMutation = useMutation({
+    mutationFn: vote,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
+    }
+  })
+
   return {
     anecdotes: result.data,
     status: {
@@ -26,6 +33,7 @@ export const useAnecdotes = () => {
       isError: result.isError,
       error: result.error
     },
-    addAnecdoteToServer: (content) => createAnecdoteMutation.mutate(content)
+    addAnecdoteToServer: (content) => createAnecdoteMutation.mutate(content),
+    vote: (anecdote) => voteAnecdoteMutation.mutate(anecdote)
   }
 }

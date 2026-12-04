@@ -4,10 +4,10 @@ import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
 
 const App = () => {
-  const { anecdotes, status } = useAnecdotes()
+  const { anecdotes, status, vote } = useAnecdotes()
 
-  const handleVote = (anecdote) => {
-    console.log('vote', anecdote)
+  const handleVote = async (anecdote) => {
+    await vote(anecdote)
   }
 
   if (status.isPending) {

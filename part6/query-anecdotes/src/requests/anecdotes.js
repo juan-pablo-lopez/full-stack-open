@@ -34,3 +34,23 @@ export const create = async (content) => {
  
   return await response.json()
 }
+
+export const vote = async (anecdote) => {
+  const payload = JSON.stringify({
+    votes: anecdote.votes + 1
+  })
+
+  const options = {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: payload
+  }
+
+  const response = await fetch(`${baseUrl}/${anecdote.id}`, options)
+
+  if (!response.ok) {
+    throw new Error(`Failed to vote for '${anecdote.content}' anecdote`)
+  }
+
+  return await response.json()
+}
