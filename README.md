@@ -125,7 +125,7 @@ The repository intentionally follows the structure recommended by the course so 
   * Styled components
   * Exercises
 
-* [ ] **Part 6: Advanced state management `IN PROGRESS`**
+* [x] **Part 6: Advanced state management**
 
   * Flux architecture
   * Redux
