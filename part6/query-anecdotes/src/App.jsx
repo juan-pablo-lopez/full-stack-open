@@ -19,7 +19,7 @@ const App = () => {
 
   if (status.isError) {
     return (<>
-      <div>Anecdote service not available due to problems in the server:</div>
+      <div>anecdote service not available due to problems in server</div>
       <div style={{ fontWeight: 'bold', padding: '10px' }}>{status.error.message}</div>
     </>)
   }
