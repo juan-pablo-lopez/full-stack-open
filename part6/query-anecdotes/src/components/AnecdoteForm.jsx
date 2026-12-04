@@ -1,9 +1,17 @@
+import { useAnecdotes } from '../hooks/useAnecdotes'
+
 const AnecdoteForm = () => {
+  const { addAnecdoteToServer } = useAnecdotes()
+
   const onCreate = (event) => {
     event.preventDefault()
     const content = event.target.anecdote.value
-    event.target.reset()
-    console.log('new anecdote')
+    if (content.length >= 5) {
+      addAnecdoteToServer(content)
+      event.target.reset()
+    } else {
+      alert("Content must be at least 5 character long")
+    }
   }
 
   return (
