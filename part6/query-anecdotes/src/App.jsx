@@ -1,13 +1,18 @@
+import { useContext } from 'react'
 import { useAnecdotes } from './hooks/useAnecdotes'
 
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
+import NotificationContext from './NotificationContext'
 
 const App = () => {
   const { anecdotes, status, vote } = useAnecdotes()
+  const { setNotificationMessage } = useContext(NotificationContext)
 
   const handleVote = async (anecdote) => {
     await vote(anecdote)
+    setNotificationMessage(`anecdote '${anecdote.content}' voted`)
+    setTimeout(() => {setNotificationMessage(null)}, 5000)
   }
 
   if (status.isPending) {

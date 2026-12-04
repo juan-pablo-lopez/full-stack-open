@@ -11,10 +11,6 @@ export const all = async () => {
 }
 
 export const create = async (content) => {
-  if (content.length < 5) {
-    throw new Error('Failed to create anecdote: 5 character minimum length is required.')
-  }
-
   const payload = {
     content: content,
     votes: 0
@@ -27,12 +23,13 @@ export const create = async (content) => {
   }
  
   const response = await fetch(baseUrl, options)
+  const jsonResponse = await response.json()
  
   if (!response.ok) {
-    throw new Error('Failed to create anecdote')
+    throw new Error(jsonResponse.error)
   }
  
-  return await response.json()
+  return jsonResponse
 }
 
 export const vote = async (anecdote) => {
