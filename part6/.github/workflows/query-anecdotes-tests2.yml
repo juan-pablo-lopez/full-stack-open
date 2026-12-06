@@ -1,4 +1,4 @@
-name: Anecdotes tests
+name: Query anecdotes tests 2
 
 on:
   push:
@@ -14,26 +14,26 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install anecdotes dependencies
-        working-directory: part6/anecdotes
+      - name: Install query-anecdotes dependencies
+        working-directory: query-anecdotes
         run: npm ci
 
       - name: Install test dependencies
-        working-directory: part6/anecdotes-tests
+        working-directory: query-anecdotes-tests
         run: npm ci
 
       - name: Install Playwright browsers
-        working-directory: part6/anecdotes-tests
+        working-directory: query-anecdotes-tests
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        working-directory: part6/anecdotes-tests
-        run: npx playwright test
+        working-directory: query-anecdotes-tests
+        run: npm run test:notifications
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: part6/anecdotes-tests/playwright-report/
+          name: query-anecdotes-notifications-playwright-report
+          path: query-anecdotes-tests/playwright-report/
           retention-days: 14
