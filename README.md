@@ -133,7 +133,7 @@ The repository intentionally follows the structure recommended by the course so 
   * React Query / server state
   * Exercises
 
-* [ ] **Part 7: React router, custom hooks and more `NEXT`**
+* [ ] **Part 7: React router, custom hooks and more `IN PROGRESS`**
 
   * Custom hooks
   * Vite
