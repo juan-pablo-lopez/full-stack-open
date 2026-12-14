@@ -13,12 +13,10 @@ const CreateNew = ({ addAnecdote }) => {
     navigate("/")
   }
 
-  const handleReset = (e) => {
-    e.preventDefault()
+  const handleReset = () => {
     content.reset()
     author.reset()
     info.reset()
-    console.log("reset")
   }
 
   return (
@@ -27,15 +25,15 @@ const CreateNew = ({ addAnecdote }) => {
       <form onSubmit={handleSubmit} onReset={handleReset}>
         <div>
           content
-          <input {...content} />
+          <input {...content.inputProps} />
         </div>
         <div>
           author
-          <input {...author} />
+          <input {...author.inputProps} />
         </div>
         <div>
           url for more info
-          <input {...info} />
+          <input {...info.inputProps} />
         </div>
         <button>create</button><button type="reset">reset</button>
       </form>
