@@ -29,7 +29,13 @@ export const useAnecdotes = () => {
     anecdotesService.getAll().then(data => setAnecdotes(data))
   }, [])
 
+  const addAnecdote = async (anecdote) => {
+    const newAnecdote = await anecdotesService.createNew(anecdote)
+    setAnecdotes(anecdotes.concat({ ...newAnecdote }))
+  }
+
   return {
-    anecdotes
+    anecdotes,
+    addAnecdote
   }
 }

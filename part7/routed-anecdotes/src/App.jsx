@@ -7,10 +7,10 @@ import CreateNew from './components/CreateNew'
 import { useAnecdotes } from './hooks'
 
 const App = () => {
-  const { anecdotes } = useAnecdotes()
+  const { anecdotes, addAnecdote } = useAnecdotes()
 
-  const addAnecdote = (anecdote) => {
-    console.log(anecdote)
+  const createNewAnecdote = async (anecdote) => {
+    await addAnecdote(anecdote)
   }
 
   return (
@@ -20,7 +20,7 @@ const App = () => {
         <Menu />
         <Routes>
           <Route path="/" element={<AnecdoteList anecdotes={anecdotes} />} />
-          <Route path="/create" element={<CreateNew addAnecdote={addAnecdote} />} />
+          <Route path="/create" element={<CreateNew addAnecdote={createNewAnecdote} />} />
           <Route path="/about" element={<About />} />
         </Routes>
         <Footer />

@@ -7,9 +7,15 @@ const CreateNew = ({ addAnecdote }) => {
   const info = useField('text')
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    addAnecdote({ content: content.value, author: author.value, info: info.value, votes: 0 })
+    const newAnecdote = {
+      content: content.inputProps.value,
+      author: author.inputProps.value,
+      info: info.inputProps.value,
+      votes: 0
+    }
+    await addAnecdote(newAnecdote)
     navigate("/")
   }
 
