@@ -26,20 +26,22 @@ const SignInForm = ({ onSignIn }) => {
         <TextField
           label="User"
           fullWidth={true}
-          margin='dense'
+          margin="dense"
           value={username}
           onChange={({ target }) => setUsername(target.value)}
         />
         <TextField
           label="Password"
           fullWidth={true}
-          margin='dense'
+          margin="dense"
           type="password"
           value={password}
           onChange={({ target }) => setPassword(target.value)}
         />
         <div>
-          <Button type="submit" variant="contained" style={{ marginTop: 10 }}>Sign in</Button>
+          <Button type="submit" variant="contained" style={{ marginTop: 10 }}>
+            Sign in
+          </Button>
         </div>
       </form>
     </>

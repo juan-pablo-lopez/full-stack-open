@@ -4,29 +4,33 @@ import userEvent from '@testing-library/user-event'
 import jwt from 'jsonwebtoken'
 import Blog from './Blog'
 
-const items = [{
-  title: '2025 LLM Year in Review',
-  author: 'Andrej Karpathy',
-  url: 'https://karpathy.bearblog.dev/year-in-review-2025/',
-  likes: 2755,
-  user: {
-    name: 'Le Chicharroné',
-    username: 'chicharrone',
-    id: '123'
-  }
-}]
+const items = [
+  {
+    title: '2025 LLM Year in Review',
+    author: 'Andrej Karpathy',
+    url: 'https://karpathy.bearblog.dev/year-in-review-2025/',
+    likes: 2755,
+    user: {
+      name: 'Le Chicharroné',
+      username: 'chicharrone',
+      id: '123',
+    },
+  },
+]
 
-const otherUserItems = [{
-  title: '2025 LLM Year in Review',
-  author: 'Andrej Karpathy',
-  url: 'https://karpathy.bearblog.dev/year-in-review-2025/',
-  likes: 2755,
-  user: {
-    name: 'System Administrator',
-    username: 'root',
-    id: '100'
-  }
-}]
+const otherUserItems = [
+  {
+    title: '2025 LLM Year in Review',
+    author: 'Andrej Karpathy',
+    url: 'https://karpathy.bearblog.dev/year-in-review-2025/',
+    likes: 2755,
+    user: {
+      name: 'System Administrator',
+      username: 'root',
+      id: '100',
+    },
+  },
+]
 
 describe('When user is not logged in', () => {
   beforeEach(() => {
@@ -34,7 +38,11 @@ describe('When user is not logged in', () => {
   })
 
   test('Details are present, buttons are not', async () => {
-    render(<MemoryRouter><Blog blogs={items} /></MemoryRouter>)
+    render(
+      <MemoryRouter>
+        <Blog blogs={items} />
+      </MemoryRouter>
+    )
 
     screen.getByText('2025 LLM Year in Review')
     screen.getByText('Andrej Karpathy')
@@ -51,12 +59,15 @@ describe('When user is not logged in', () => {
 
 describe('When user is logged in', () => {
   beforeEach(() => {
-    const token = jwt.sign({ id: '123', username: 'chicharrone' }, 'test-secret')
+    const token = jwt.sign(
+      { id: '123', username: 'chicharrone' },
+      'test-secret'
+    )
 
     const loggedUser = {
       username: 'chicharrone',
       name: 'Le Chicharroné',
-      token
+      token,
     }
 
     window.localStorage.setItem('loggedUser', JSON.stringify(loggedUser))
@@ -65,7 +76,11 @@ describe('When user is logged in', () => {
   test('Number of clicks is recorded accurately', async () => {
     const likeButtonHandler = vi.fn()
 
-    render(<MemoryRouter><Blog blogs={items} likeBlog={likeButtonHandler} /></MemoryRouter>)
+    render(
+      <MemoryRouter>
+        <Blog blogs={items} likeBlog={likeButtonHandler} />
+      </MemoryRouter>
+    )
 
     const user = userEvent.setup()
 
@@ -83,7 +98,11 @@ describe('When user is logged in', () => {
   })
 
   test('Remove button is displayed for own blogs', async () => {
-    render(<MemoryRouter><Blog blogs={items} /></MemoryRouter>)
+    render(
+      <MemoryRouter>
+        <Blog blogs={items} />
+      </MemoryRouter>
+    )
 
     screen.getByText('2025 LLM Year in Review')
     screen.getByText('Andrej Karpathy')
@@ -98,7 +117,11 @@ describe('When user is logged in', () => {
   })
 
   test('Remove button is NOT displayed for blogs createdy by another user', async () => {
-    render(<MemoryRouter><Blog blogs={otherUserItems} /></MemoryRouter>)
+    render(
+      <MemoryRouter>
+        <Blog blogs={otherUserItems} />
+      </MemoryRouter>
+    )
 
     screen.getByText('2025 LLM Year in Review')
     screen.getByText('Andrej Karpathy')

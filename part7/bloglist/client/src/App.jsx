@@ -1,6 +1,14 @@
 import { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
-import { Alert, AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material'
+import {
+  Alert,
+  AppBar,
+  Box,
+  Button,
+  Container,
+  Toolbar,
+  Typography,
+} from '@mui/material'
 import { ErrorBoundary, getErrorMessage } from 'react-error-boundary'
 
 import blogService from './services/blogs'
@@ -32,23 +40,34 @@ const App = () => {
   const messageObject = (intro, details) => {
     return {
       intro: intro,
-      details: details
+      details: details,
     }
   }
 
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        setNotification({ 'message': messageObject('Loading existing blogs, please wait.', null), 'type':'info' })
+        setNotification({
+          message: messageObject('Loading existing blogs, please wait.', null),
+          type: 'info',
+        })
 
         const initialBlogs = await blogService.getAll()
         setBlogs(initialBlogs)
       } catch (error) {
         console.error('Failed to load blogs:', error)
-        setNotification({ 'message': messageObject('Failed to load blogs, please try again.', null), 'type':'error' })
+        setNotification({
+          message: messageObject(
+            'Failed to load blogs, please try again.',
+            null
+          ),
+          type: 'error',
+        })
         setBlogs([])
       } finally {
-        setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 100)
+        setTimeout(() => {
+          setNotification({ message: null, type: null })
+        }, 100)
       }
     }
 
@@ -64,17 +83,34 @@ const App = () => {
 
       setUser(user)
 
-      setNotification({ 'message': messageObject(`Welcome ${user.name}!`, null), 'type':'info' })
-      setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 2500)
+      setNotification({
+        message: messageObject(`Welcome ${user.name}!`, null),
+        type: 'info',
+      })
+      setTimeout(() => {
+        setNotification({ message: null, type: null })
+      }, 2500)
     } catch {
-      setNotification({ 'message': messageObject('Credentials are incorrect!', ['Please try again.']), 'type':'error' })
-      setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 2500)
+      setNotification({
+        message: messageObject('Credentials are incorrect!', [
+          'Please try again.',
+        ]),
+        type: 'error',
+      })
+      setTimeout(() => {
+        setNotification({ message: null, type: null })
+      }, 2500)
     }
   }
 
   const handleSignOut = () => {
-    setNotification({ 'message': messageObject(`Goodbye ${user.name}!`, null), 'type':'info' })
-    setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 2500)
+    setNotification({
+      message: messageObject(`Goodbye ${user.name}!`, null),
+      type: 'info',
+    })
+    setTimeout(() => {
+      setNotification({ message: null, type: null })
+    }, 2500)
 
     blogService.setToken(null)
     setUser(null)
@@ -84,22 +120,33 @@ const App = () => {
 
   const likeBlog = async (likedBlog) => {
     try {
-      const updatedBlog = await blogService.increaseLike(
-        likedBlog.id,
-        { likes: likedBlog.likes + 1 }
-      )
+      const updatedBlog = await blogService.increaseLike(likedBlog.id, {
+        likes: likedBlog.likes + 1,
+      })
 
-      setBlogs(previousBlogs =>
-        previousBlogs.map(blog =>
+      setBlogs((previousBlogs) =>
+        previousBlogs.map((blog) =>
           blog.id === updatedBlog.id ? updatedBlog : blog
         )
       )
 
-      setNotification({ 'message': messageObject(`Blog '${likedBlog.title}' liked!`, null), 'type':'success' })
-      setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 1000)
+      setNotification({
+        message: messageObject(`Blog '${likedBlog.title}' liked!`, null),
+        type: 'success',
+      })
+      setTimeout(() => {
+        setNotification({ message: null, type: null })
+      }, 1000)
     } catch {
-      setNotification({ 'message': messageObject('Error trying to like a blog', ['Please try again.']), 'type':'error' })
-      setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 1500)
+      setNotification({
+        message: messageObject('Error trying to like a blog', [
+          'Please try again.',
+        ]),
+        type: 'error',
+      })
+      setTimeout(() => {
+        setNotification({ message: null, type: null })
+      }, 1500)
     }
   }
 
@@ -110,15 +157,25 @@ const App = () => {
 
     try {
       await blogService.remove(blogToRemove.id)
-      setBlogs(previousBlogs =>
-        previousBlogs.filter(b => b.id !== blogToRemove.id)
+      setBlogs((previousBlogs) =>
+        previousBlogs.filter((b) => b.id !== blogToRemove.id)
       )
 
-      setNotification({ 'message': messageObject(`Blog '${blogToRemove.title}' removed!`, null), 'type':'success' })
-      setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 1000)
+      setNotification({
+        message: messageObject(`Blog '${blogToRemove.title}' removed!`, null),
+        type: 'success',
+      })
+      setTimeout(() => {
+        setNotification({ message: null, type: null })
+      }, 1000)
     } catch {
-      setNotification({ 'message': `An error happened while removing entry for ${blogToRemove.title}.`, 'type':'error' })
-      setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 3500)
+      setNotification({
+        message: `An error happened while removing entry for ${blogToRemove.title}.`,
+        type: 'error',
+      })
+      setTimeout(() => {
+        setNotification({ message: null, type: null })
+      }, 3500)
     }
   }
 
@@ -152,26 +209,37 @@ const App = () => {
   const createBlogEntry = (blog) => {
     blogService
       .post(blog)
-      .then(response => {
-        setNotification({ 'message': messageObject('New entry created for:',[`Title: ${blog.title}`, `Author: ${blog.author}`]), 'type':'success' })
-        setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 2500)
-        setBlogs(previousBlogs => previousBlogs.concat(response))
+      .then((response) => {
+        setNotification({
+          message: messageObject('New entry created for:', [
+            `Title: ${blog.title}`,
+            `Author: ${blog.author}`,
+          ]),
+          type: 'success',
+        })
+        setTimeout(() => {
+          setNotification({ message: null, type: null })
+        }, 2500)
+        setBlogs((previousBlogs) => previousBlogs.concat(response))
       })
-      .catch(error => {
+      .catch((error) => {
         const errors = error.response?.data?.error
 
         const message = Array.isArray(errors)
           ? {
-            intro: 'An error happened when trying to create this blog entry.',
-            details: errors.map(formatError)
-          }
+              intro: 'An error happened when trying to create this blog entry.',
+              details: errors.map(formatError),
+            }
           : {
-            intro: error.response?.data?.error || 'An unexpected error occurred.',
-            details: []
-          }
+              intro:
+                error.response?.data?.error || 'An unexpected error occurred.',
+              details: [],
+            }
 
-        setNotification({ 'message': message, 'type':'error' })
-        setTimeout(() => {setNotification({ 'message': null, 'type': null })}, 5000)
+        setNotification({ message: message, type: 'error' })
+        setTimeout(() => {
+          setNotification({ message: null, type: null })
+        }, 5000)
       })
   }
 
@@ -211,12 +279,17 @@ const App = () => {
           </Toolbar>
         </AppBar>
 
-        <Notification message={notification['message']} type={notification['type']} />
+        <Notification
+          message={notification['message']}
+          type={notification['type']}
+        />
 
         <ErrorBoundary
           fallbackRender={({ error }) => (
             <Alert style={{ marginTop: 10, marginBottom: 10 }} severity="error">
-              <p style={{ fontWeight: 'bold' }}>Oops! Something is not working as expected.</p>
+              <p style={{ fontWeight: 'bold' }}>
+                Oops! Something is not working as expected.
+              </p>
               <div style={{ padding: 10 }}>{getErrorMessage(error)}</div>
             </Alert>
           )}
@@ -226,13 +299,22 @@ const App = () => {
             <Route path="/blogs" element={<BlogList blogs={blogs} />} />
             <Route
               path="/blogs/:id"
-              element={<Blog blogs={blogs} likeBlog={likeBlog} removeBlog={removeBlog} />}
+              element={
+                <Blog
+                  blogs={blogs}
+                  likeBlog={likeBlog}
+                  removeBlog={removeBlog}
+                />
+              }
             />
             <Route
               path="/create"
               element={<AddBlogForm createBlogEntry={createBlogEntry} />}
             />
-            <Route path="/login" element={<SignInForm onSignIn={handleSignIn} />} />
+            <Route
+              path="/login"
+              element={<SignInForm onSignIn={handleSignIn} />}
+            />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </ErrorBoundary>

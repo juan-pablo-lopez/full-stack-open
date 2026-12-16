@@ -16,7 +16,7 @@ const AddBlogForm = ({ createBlogEntry }) => {
       title: title,
       author: author,
       url: url,
-      likes: likes
+      likes: likes,
     }
 
     createBlogEntry(blog)
@@ -36,33 +36,35 @@ const AddBlogForm = ({ createBlogEntry }) => {
         <TextField
           label="Title"
           fullWidth={true}
-          margin='dense'
+          margin="dense"
           value={title}
           onChange={({ target }) => setTitle(target.value)}
         />
         <TextField
           label="Author"
           fullWidth={true}
-          margin='dense'
+          margin="dense"
           value={author}
           onChange={({ target }) => setAuthor(target.value)}
         />
         <TextField
           label="URL"
           fullWidth={true}
-          margin='dense'
+          margin="dense"
           value={url}
           onChange={({ target }) => setUrl(target.value)}
         />
         <TextField
           label="Likes"
           fullWidth={true}
-          margin='dense'
+          margin="dense"
           value={likes}
           onChange={({ target }) => setLikes(target.value)}
         />
         <div>
-          <Button type="submit" variant="contained" style={{ marginTop: 10 }}>Add</Button>
+          <Button type="submit" variant="contained" style={{ marginTop: 10 }}>
+            Add
+          </Button>
         </div>
       </form>
     </>

@@ -5,9 +5,13 @@
     "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "build": "npm run build --prefix client",
     "start": "npm start --prefix server",
-    "start:local": "npm run build && npm run start:local --prefix server"
+    "start:local": "npm run build && npm run start:local --prefix server",
+    "lint": "npm run lint --prefix client && npm run lint --prefix server",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "concurrently": "^8.0.0"
+    "concurrently": "^8.0.0",
+    "prettier": "^3.10.3"
   }
 }

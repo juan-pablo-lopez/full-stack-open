@@ -8,13 +8,15 @@ const Togglable = ({ ref, buttonLabel, children }) => {
   }
 
   useImperativeHandle(ref, () => ({
-    toggleVisibility
+    toggleVisibility,
   }))
 
   return (
     <div>
       {visible && children}
-      <button onClick={toggleVisibility}>{visible ? 'Cancel' : buttonLabel}</button>
+      <button onClick={toggleVisibility}>
+        {visible ? 'Cancel' : buttonLabel}
+      </button>
     </div>
   )
 }

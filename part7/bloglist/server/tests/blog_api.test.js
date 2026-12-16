@@ -18,12 +18,10 @@ before(async () => {
   const user = new User(helper.newHashedRootUser)
   await user.save()
 
-  const response = await api
-    .post('/api/login')
-    .send({
-      username: 'root',
-      password: 'This is root user password'
-    })
+  const response = await api.post('/api/login').send({
+    username: 'root',
+    password: 'This is root user password',
+  })
 
   sessionToken = response.body.token
 })
@@ -44,9 +42,17 @@ describe('Blogs ...', () => {
 
   test('... "id" property does exist and "_id" does not exist', async () => {
     const response = await api.get('/api/blogs')
-    response.body.forEach(blog => {
-      assert.notStrictEqual(blog.id, undefined, `Blog missing 'id': ${JSON.stringify(blog)}`)
-      assert.strictEqual(blog._id, undefined, `Blog still has '_id': ${JSON.stringify(blog)}`)
+    response.body.forEach((blog) => {
+      assert.notStrictEqual(
+        blog.id,
+        undefined,
+        `Blog missing 'id': ${JSON.stringify(blog)}`
+      )
+      assert.strictEqual(
+        blog._id,
+        undefined,
+        `Blog still has '_id': ${JSON.stringify(blog)}`
+      )
     })
   })
 
@@ -59,7 +65,7 @@ describe('Blogs ...', () => {
       .expect('Content-Type', /application\/json/)
 
     const response = await api.get('/api/blogs')
-    const titles = response.body.map(r => r.title)
+    const titles = response.body.map((r) => r.title)
 
     assert.strictEqual(response.body.length, helper.initialBlogs().length + 1)
     assert(titles.includes('2025 LLM Year in Review'))
@@ -115,9 +121,7 @@ describe('Blogs ...', () => {
 
   test('... requesting a nonexistent blog by its id returns 404', async () => {
     const id = await helper.nonExistingBlogId()
-    await api
-      .get(`/api/blogs/${id}`)
-      .expect(404)
+    await api.get(`/api/blogs/${id}`).expect(404)
   })
 
   test('... a single blog can be deleted using its id', async () => {
@@ -133,9 +137,7 @@ describe('Blogs ...', () => {
       .set('Authorization', `Bearer ${sessionToken}`)
       .expect(204)
 
-    await api
-      .get(`/api/blogs/${id}`)
-      .expect(404)
+    await api.get(`/api/blogs/${id}`).expect(404)
   })
 
   test('... requesting to delete a nonexistent blog by its id returns 404', async () => {
@@ -159,7 +161,7 @@ describe('Blogs ...', () => {
       author: postResponse.body.author,
       url: postResponse.body.url,
       likes: postResponse.body.likes + 1,
-      user: postResponse.body.user
+      user: postResponse.body.user,
     }
 
     const putResponse = await api
@@ -179,7 +181,7 @@ describe('Blogs ...', () => {
       title: helper.newBlog.title,
       author: helper.newBlog.author,
       url: helper.newBlog.url,
-      likes: helper.newBlog.likes + 1
+      likes: helper.newBlog.likes + 1,
     }
 
     await api

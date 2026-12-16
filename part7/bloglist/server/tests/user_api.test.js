@@ -34,7 +34,7 @@ describe('Users ...', () => {
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length + 1)
 
-    const usernames = usersAtEnd.map(u => u.username)
+    const usernames = usersAtEnd.map((u) => u.username)
     assert(usernames.includes(newUser.username))
   })
 
@@ -69,7 +69,11 @@ describe('Users ...', () => {
       .expect('Content-Type', /application\/json/)
 
     const usersAtEnd = await helper.usersInDb()
-    assert(result.body.error.includes('Path `username` (`lc`, length 2) is shorter than the minimum allowed length (3).'))
+    assert(
+      result.body.error.includes(
+        'Path `username` (`lc`, length 2) is shorter than the minimum allowed length (3).'
+      )
+    )
 
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
   })
@@ -90,7 +94,9 @@ describe('Users ...', () => {
       .expect('Content-Type', /application\/json/)
 
     const usersAtEnd = await helper.usersInDb()
-    assert(result.body.error.includes('Password must contain at least 3 characters!'))
+    assert(
+      result.body.error.includes('Password must contain at least 3 characters!')
+    )
 
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
   })

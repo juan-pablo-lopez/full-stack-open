@@ -9,12 +9,12 @@ const setToken = (newToken) => {
 
 const getAll = () => {
   const request = axios.get(baseUrl)
-  return request.then(response => response.data)
+  return request.then((response) => response.data)
 }
 
 const post = async (blog) => {
   const config = {
-    headers: { Authorization: token }
+    headers: { Authorization: token },
   }
 
   const response = await axios.post(baseUrl, blog, config)
@@ -23,7 +23,7 @@ const post = async (blog) => {
 
 const increaseLike = async (id, modifiedBlog) => {
   const config = {
-    headers: { Authorization: token }
+    headers: { Authorization: token },
   }
 
   const response = await axios.patch(`${baseUrl}/${id}`, modifiedBlog, config)
@@ -32,7 +32,7 @@ const increaseLike = async (id, modifiedBlog) => {
 
 const remove = async (id) => {
   const config = {
-    headers: { Authorization: token }
+    headers: { Authorization: token },
   }
 
   await axios.delete(`${baseUrl}/${id}`, config)

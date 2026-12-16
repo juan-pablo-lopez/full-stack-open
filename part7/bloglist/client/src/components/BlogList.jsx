@@ -6,7 +6,7 @@ import {
   ListItemButton,
   ListItemText,
   Divider,
-  Typography
+  Typography,
 } from '@mui/material'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 
@@ -32,7 +32,7 @@ const BlogList = ({ blogs }) => {
                   primary={blog.title}
                   secondary={`by ${blog.author}`}
                   primarytypographyprops={{
-                    fontWeight: 600
+                    fontWeight: 600,
                   }}
                 />
                 <ChevronRightIcon color="action" />

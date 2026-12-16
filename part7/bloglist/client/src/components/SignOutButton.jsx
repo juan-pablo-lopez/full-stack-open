@@ -11,7 +11,9 @@ const SignOutButton = ({ handleSignOut }) => {
   }
 
   return (
-    <Button color="inherit" onClick={handleClick}>Sign Out</Button>
+    <Button color="inherit" onClick={handleClick}>
+      Sign Out
+    </Button>
   )
 }
 

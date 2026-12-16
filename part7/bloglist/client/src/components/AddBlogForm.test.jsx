@@ -10,15 +10,19 @@ const item = {
   likes: 2755,
   user: {
     name: 'Le Chicharrone',
-    username: 'chicharrone'
-  }
+    username: 'chicharrone',
+  },
 }
 
 test('Creation of a Blog entry is reflected accurately ...', async () => {
   const addButtonHandler = vi.fn()
   const user = userEvent.setup()
 
-  render(<MemoryRouter><AddBlogForm createBlogEntry={addButtonHandler} /></MemoryRouter>)
+  render(
+    <MemoryRouter>
+      <AddBlogForm createBlogEntry={addButtonHandler} />
+    </MemoryRouter>
+  )
 
   const title = screen.getByLabelText('Title')
   const author = screen.getByLabelText('Author')

@@ -8,19 +8,17 @@ import {
   Divider,
   Link,
   Stack,
-  Typography
+  Typography,
 } from '@mui/material'
 import PageNotFound from './PageNotFound'
 
 const Blog = ({ blogs, likeBlog, removeBlog }) => {
   const navigate = useNavigate()
   const id = useParams().id
-  const blog = blogs.find(b => b.id === id)
+  const blog = blogs.find((b) => b.id === id)
 
   if (!blog) {
-    return (
-      <PageNotFound details="Requested blog does not exist!" />
-    )
+    return <PageNotFound details="Requested blog does not exist!" />
   }
 
   const loggedUserJSON = window.localStorage.getItem('loggedUser')
@@ -55,7 +53,10 @@ const Blog = ({ blogs, likeBlog, removeBlog }) => {
         <CardContent>
           <Stack spacing={2}>
             <Typography color="text.secondary">
-              By <Box component="span" sx={{ fontWeight: 'bold' }}>{blog.author}</Box>
+              By{' '}
+              <Box component="span" sx={{ fontWeight: 'bold' }}>
+                {blog.author}
+              </Box>
             </Typography>
 
             <Typography color="text.secondary">
@@ -70,11 +71,17 @@ const Blog = ({ blogs, likeBlog, removeBlog }) => {
             </Typography>
 
             <Typography>
-              Likes: <Box component="span" sx={{ fontWeight: 'bold' }}>{blog.likes}</Box>
+              Likes:{' '}
+              <Box component="span" sx={{ fontWeight: 'bold' }}>
+                {blog.likes}
+              </Box>
             </Typography>
 
             <Typography color="text.secondary">
-              Entry added by: <Box component="span" sx={{ fontWeight: 'bold' }}>{blog.user.name}</Box>
+              Entry added by:{' '}
+              <Box component="span" sx={{ fontWeight: 'bold' }}>
+                {blog.user.name}
+              </Box>
             </Typography>
 
             {decoded && (

@@ -11,7 +11,7 @@ const middleware = require('./utils/middleware')
 
 const app = express()
 
-logger.info('Connecting to', config.MONGODB_URI.replace('${password}',''))
+logger.info('Connecting to', config.MONGODB_URI.replace('${password}', ''))
 
 mongoose
   .connect(config.MONGODB_URI_WITH_PASSWORD)
