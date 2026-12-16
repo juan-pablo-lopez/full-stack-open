@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
-import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material'
+import { Alert, AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material'
+import { ErrorBoundary, getErrorMessage } from 'react-error-boundary'
 
 import blogService from './services/blogs'
 import loginService from './services/login'
@@ -211,19 +212,28 @@ const App = () => {
 
         <Notification message={notification['message']} type={notification['type']} />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/blogs" element={<BlogList blogs={blogs} />} />
-          <Route
-            path="/blogs/:id"
-            element={<Blog blogs={blogs} likeBlog={likeBlog} removeBlog={removeBlog} />}
-          />
-          <Route
-            path="/create"
-            element={<AddBlogForm createBlogEntry={createBlogEntry} />}
-          />
-          <Route path="/login" element={<SignInForm onSignIn={handleSignIn} />} />
-        </Routes>
+        <ErrorBoundary
+          fallbackRender={({ error }) => (
+            <Alert style={{ marginTop: 10, marginBottom: 10 }} severity="error">
+              <p style={{ fontWeight: 'bold' }}>Oops! Something is not working as expected.</p>
+              <div style={{ padding: 10 }}>{getErrorMessage(error)}</div>
+            </Alert>
+          )}
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/blogs" element={<BlogList blogs={blogs} />} />
+            <Route
+              path="/blogs/:id"
+              element={<Blog blogs={blogs} likeBlog={likeBlog} removeBlog={removeBlog} />}
+            />
+            <Route
+              path="/create"
+              element={<AddBlogForm createBlogEntry={createBlogEntry} />}
+            />
+            <Route path="/login" element={<SignInForm onSignIn={handleSignIn} />} />
+          </Routes>
+        </ErrorBoundary>
 
         <Footer />
       </Router>
