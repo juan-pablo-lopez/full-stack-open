@@ -14,6 +14,7 @@ import Notification from './components/Notification'
 import SignInForm from './components/SignInForm'
 import SignOutButton from './components/SignOutButton'
 import AddBlogForm from './components/AddBlogForm'
+import PageNotFound from './components/PageNotFound'
 
 const App = () => {
   const [user, setUser] = useState(() => {
@@ -232,6 +233,7 @@ const App = () => {
               element={<AddBlogForm createBlogEntry={createBlogEntry} />}
             />
             <Route path="/login" element={<SignInForm onSignIn={handleSignIn} />} />
+            <Route path="*" element={<PageNotFound />} />
           </Routes>
         </ErrorBoundary>
 

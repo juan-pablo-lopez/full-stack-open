@@ -10,6 +10,7 @@ import {
   Stack,
   Typography
 } from '@mui/material'
+import PageNotFound from './PageNotFound'
 
 const Blog = ({ blogs, likeBlog, removeBlog }) => {
   const navigate = useNavigate()
@@ -18,12 +19,7 @@ const Blog = ({ blogs, likeBlog, removeBlog }) => {
 
   if (!blog) {
     return (
-      <div className='blog-details'>
-        <h2>Blog Details</h2>
-        <div>
-          <span className='title'>Blog not found!</span>
-        </div>
-      </div>
+      <PageNotFound details="Requested blog does not exist!" />
     )
   }
 
