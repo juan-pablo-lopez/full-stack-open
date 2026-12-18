@@ -1,7 +1,16 @@
+import { useNotification } from '../hooks/useNotification'
 import { Alert } from '@mui/material'
 
-const Notification = ({ message, type }) => {
-  if (!message) {
+const Notification = () => {
+  const { notification } = useNotification()
+
+  if (!notification) {
+    return null
+  }
+
+  const { message, type } = notification
+
+  if (!message || !type) {
     return null
   }
 

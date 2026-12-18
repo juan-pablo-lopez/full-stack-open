@@ -24,7 +24,11 @@ import SignOutButton from './components/SignOutButton'
 import AddBlogForm from './components/AddBlogForm'
 import PageNotFound from './components/PageNotFound'
 
+import { useNotification } from './hooks/useNotification'
+
 const App = () => {
+  const { notify, clearNotification } = useNotification()
+
   const [user, setUser] = useState(() => {
     const loggedUserJSON = window.localStorage.getItem('loggedUser')
     if (loggedUserJSON) {
@@ -34,7 +38,6 @@ const App = () => {
     }
     return null
   })
-  const [notification, setNotification] = useState('')
   const [blogs, setBlogs] = useState([])
 
   const messageObject = (intro, details) => {
@@ -47,32 +50,29 @@ const App = () => {
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        setNotification({
-          message: messageObject('Loading existing blogs, please wait.', null),
-          type: 'info',
-        })
+        notify(
+          messageObject('Loading existing blogs, please wait.', null),
+          'info'
+        )
 
         const initialBlogs = await blogService.getAll()
         setBlogs(initialBlogs)
+
+        clearNotification()
       } catch (error) {
         console.error('Failed to load blogs:', error)
-        setNotification({
-          message: messageObject(
-            'Failed to load blogs, please try again.',
-            null
-          ),
-          type: 'error',
-        })
+        notify(
+          messageObject('Failed to load blogs, please try again.', null),
+          'error',
+          500
+        )
+
         setBlogs([])
-      } finally {
-        setTimeout(() => {
-          setNotification({ message: null, type: null })
-        }, 100)
       }
     }
 
     fetchBlogs()
-  }, [])
+  }, [notify, clearNotification])
 
   const handleSignIn = async (credentials) => {
     try {
@@ -83,34 +83,18 @@ const App = () => {
 
       setUser(user)
 
-      setNotification({
-        message: messageObject(`Welcome ${user.name}!`, null),
-        type: 'info',
-      })
-      setTimeout(() => {
-        setNotification({ message: null, type: null })
-      }, 2500)
+      notify(messageObject(`Welcome ${user.name}!`, null), 'info', 1500)
     } catch {
-      setNotification({
-        message: messageObject('Credentials are incorrect!', [
-          'Please try again.',
-        ]),
-        type: 'error',
-      })
-      setTimeout(() => {
-        setNotification({ message: null, type: null })
-      }, 2500)
+      notify(
+        messageObject('Credentials are incorrect!', ['Please try again.']),
+        'error',
+        2000
+      )
     }
   }
 
   const handleSignOut = () => {
-    setNotification({
-      message: messageObject(`Goodbye ${user.name}!`, null),
-      type: 'info',
-    })
-    setTimeout(() => {
-      setNotification({ message: null, type: null })
-    }, 2500)
+    notify(messageObject(`Goodbye ${user.name}!`, null), 'info', 1500)
 
     blogService.setToken(null)
     setUser(null)
@@ -130,23 +114,17 @@ const App = () => {
         )
       )
 
-      setNotification({
-        message: messageObject(`Blog '${likedBlog.title}' liked!`, null),
-        type: 'success',
-      })
-      setTimeout(() => {
-        setNotification({ message: null, type: null })
-      }, 1000)
+      notify(
+        messageObject(`Blog '${likedBlog.title}' liked!`, null),
+        'success',
+        2000
+      )
     } catch {
-      setNotification({
-        message: messageObject('Error trying to like a blog', [
-          'Please try again.',
-        ]),
-        type: 'error',
-      })
-      setTimeout(() => {
-        setNotification({ message: null, type: null })
-      }, 1500)
+      notify(
+        messageObject('Error trying to like a blog', ['Please try again.']),
+        'error',
+        2500
+      )
     }
   }
 
@@ -161,21 +139,20 @@ const App = () => {
         previousBlogs.filter((b) => b.id !== blogToRemove.id)
       )
 
-      setNotification({
-        message: messageObject(`Blog '${blogToRemove.title}' removed!`, null),
-        type: 'success',
-      })
-      setTimeout(() => {
-        setNotification({ message: null, type: null })
-      }, 1000)
+      notify(
+        messageObject(`Blog '${blogToRemove.title}' removed!`, null),
+        'success',
+        1000
+      )
     } catch {
-      setNotification({
-        message: `An error happened while removing entry for ${blogToRemove.title}.`,
-        type: 'error',
-      })
-      setTimeout(() => {
-        setNotification({ message: null, type: null })
-      }, 3500)
+      notify(
+        messageObject(
+          `An error happened while removing entry for ${blogToRemove.title}.`,
+          null
+        ),
+        'error',
+        1500
+      )
     }
   }
 
@@ -210,16 +187,15 @@ const App = () => {
     blogService
       .post(blog)
       .then((response) => {
-        setNotification({
-          message: messageObject('New entry created for:', [
+        notify(
+          messageObject('New entry created for:', [
             `Title: ${blog.title}`,
             `Author: ${blog.author}`,
           ]),
-          type: 'success',
-        })
-        setTimeout(() => {
-          setNotification({ message: null, type: null })
-        }, 2500)
+          'success',
+          2000
+        )
+
         setBlogs((previousBlogs) => previousBlogs.concat(response))
       })
       .catch((error) => {
@@ -236,10 +212,7 @@ const App = () => {
               details: [],
             }
 
-        setNotification({ message: message, type: 'error' })
-        setTimeout(() => {
-          setNotification({ message: null, type: null })
-        }, 5000)
+        notify(message, 'error', 5000)
       })
   }
 
@@ -279,10 +252,7 @@ const App = () => {
           </Toolbar>
         </AppBar>
 
-        <Notification
-          message={notification['message']}
-          type={notification['type']}
-        />
+        <Notification />
 
         <ErrorBoundary
           fallbackRender={({ error }) => (

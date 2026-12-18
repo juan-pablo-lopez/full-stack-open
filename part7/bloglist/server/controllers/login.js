@@ -7,8 +7,10 @@ loginRouter.post('/', async (request, response) => {
   const { username, password } = request.body
 
   const user = await User.findOne({ username })
-  const passwordCorrect =
-    user === null ? false : await bcrypt.compare(password, user.passwordHash)
+
+  const passwordCorrect = user
+    ? await bcrypt.compare(password, user.passwordHash)
+    : false
 
   if (!(user && passwordCorrect)) {
     return response.status(401).json({
