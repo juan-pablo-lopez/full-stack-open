@@ -9,7 +9,7 @@ const AddBlogForm = ({ createBlogEntry }) => {
   const [url, setUrl] = useState('')
   const [likes, setLikes] = useState('')
 
-  const addBlogEntry = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
 
     const blog = {
@@ -19,20 +19,24 @@ const AddBlogForm = ({ createBlogEntry }) => {
       likes: likes,
     }
 
-    createBlogEntry(blog)
+    try {
+      await createBlogEntry(blog)
 
-    setTitle('')
-    setAuthor('')
-    setUrl('')
-    setLikes('')
+      setTitle('')
+      setAuthor('')
+      setUrl('')
+      setLikes('')
 
-    navigate('/blogs')
+      navigate('/blogs')
+    } catch {
+      console.log('An error happened, so we stay in the form.')
+    }
   }
 
   return (
     <>
       <h2>Add Blog Entry</h2>
-      <form onSubmit={addBlogEntry}>
+      <form onSubmit={handleSubmit}>
         <TextField
           label="Title"
           fullWidth={true}

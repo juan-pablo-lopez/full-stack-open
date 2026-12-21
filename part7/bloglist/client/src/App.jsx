@@ -25,6 +25,8 @@ import AddBlogForm from './components/AddBlogForm'
 import PageNotFound from './components/PageNotFound'
 
 import { useNotification } from './hooks/useNotification'
+import { createNotificationObject } from './utils'
+import { useBlogs } from './hooks/useBlogs'
 
 const App = () => {
   const { notify, clearNotification } = useNotification()
@@ -38,41 +40,28 @@ const App = () => {
     }
     return null
   })
-  const [blogs, setBlogs] = useState([])
 
-  const messageObject = (intro, details) => {
-    return {
-      intro: intro,
-      details: details,
-    }
-  }
+  const { blogs, status, addBlogToDatabase } = useBlogs()
 
   useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        notify(
-          messageObject('Loading existing blogs, please wait.', null),
-          'info'
-        )
-
-        const initialBlogs = await blogService.getAll()
-        setBlogs(initialBlogs)
-
-        clearNotification()
-      } catch (error) {
-        console.error('Failed to load blogs:', error)
-        notify(
-          messageObject('Failed to load blogs, please try again.', null),
-          'error',
-          500
-        )
-
-        setBlogs([])
-      }
+    if (status.isPending) {
+      notify(
+        createNotificationObject('Loading existing blogs, please wait.', null),
+        'info'
+      )
+    } else if (status.isError) {
+      notify(
+        createNotificationObject(
+          'Failed to load blogs, please try again.',
+          null
+        ),
+        'error',
+        5000
+      )
+    } else {
+      clearNotification()
     }
-
-    fetchBlogs()
-  }, [notify, clearNotification])
+  }, [status.isPending, status.isError, notify, clearNotification])
 
   const handleSignIn = async (credentials) => {
     try {
@@ -83,10 +72,16 @@ const App = () => {
 
       setUser(user)
 
-      notify(messageObject(`Welcome ${user.name}!`, null), 'info', 1500)
+      notify(
+        createNotificationObject(`Welcome ${user.name}!`, null),
+        'info',
+        1500
+      )
     } catch {
       notify(
-        messageObject('Credentials are incorrect!', ['Please try again.']),
+        createNotificationObject('Credentials are incorrect!', [
+          'Please try again.',
+        ]),
         'error',
         2000
       )
@@ -94,7 +89,11 @@ const App = () => {
   }
 
   const handleSignOut = () => {
-    notify(messageObject(`Goodbye ${user.name}!`, null), 'info', 1500)
+    notify(
+      createNotificationObject(`Goodbye ${user.name}!`, null),
+      'info',
+      1500
+    )
 
     blogService.setToken(null)
     setUser(null)
@@ -108,20 +107,23 @@ const App = () => {
         likes: likedBlog.likes + 1,
       })
 
-      setBlogs((previousBlogs) =>
+      console.log(updatedBlog)
+      /*setBlogs((previousBlogs) =>
         previousBlogs.map((blog) =>
           blog.id === updatedBlog.id ? updatedBlog : blog
         )
-      )
+      )*/
 
       notify(
-        messageObject(`Blog '${likedBlog.title}' liked!`, null),
+        createNotificationObject(`Blog '${likedBlog.title}' liked!`, null),
         'success',
         2000
       )
     } catch {
       notify(
-        messageObject('Error trying to like a blog', ['Please try again.']),
+        createNotificationObject('Error trying to like a blog', [
+          'Please try again.',
+        ]),
         'error',
         2500
       )
@@ -135,18 +137,18 @@ const App = () => {
 
     try {
       await blogService.remove(blogToRemove.id)
-      setBlogs((previousBlogs) =>
+      /*setBlogs((previousBlogs) =>
         previousBlogs.filter((b) => b.id !== blogToRemove.id)
-      )
+      )*/
 
       notify(
-        messageObject(`Blog '${blogToRemove.title}' removed!`, null),
+        createNotificationObject(`Blog '${blogToRemove.title}' removed!`, null),
         'success',
         1000
       )
     } catch {
       notify(
-        messageObject(
+        createNotificationObject(
           `An error happened while removing entry for ${blogToRemove.title}.`,
           null
         ),
@@ -156,64 +158,8 @@ const App = () => {
     }
   }
 
-  const formatError = (error) => {
-    // Required field
-    let match = error.match(/^Path `(.+)` is required\.$/)
-
-    if (match) {
-      return `${capitalize(match[1])} is required`
-    }
-
-    // Minimum length
-    match = error.match(
-      /^Path `(.+)` \(`.*`, length \d+\) is shorter than the minimum allowed length \((\d+)\)\.$/
-    )
-
-    if (match) {
-      return `${capitalize(match[1])} must have at least ${match[2]} characters`
-    }
-
-    // Unknown error: return original message
-    return error
-  }
-
-  const capitalize = (text) => {
-    if (text.toLowerCase() === 'url') return 'URL'
-
-    return text.charAt(0).toUpperCase() + text.slice(1)
-  }
-
   const createBlogEntry = (blog) => {
-    blogService
-      .post(blog)
-      .then((response) => {
-        notify(
-          messageObject('New entry created for:', [
-            `Title: ${blog.title}`,
-            `Author: ${blog.author}`,
-          ]),
-          'success',
-          2000
-        )
-
-        setBlogs((previousBlogs) => previousBlogs.concat(response))
-      })
-      .catch((error) => {
-        const errors = error.response?.data?.error
-
-        const message = Array.isArray(errors)
-          ? {
-              intro: 'An error happened when trying to create this blog entry.',
-              details: errors.map(formatError),
-            }
-          : {
-              intro:
-                error.response?.data?.error || 'An unexpected error occurred.',
-              details: [],
-            }
-
-        notify(message, 'error', 5000)
-      })
+    return addBlogToDatabase(blog)
   }
 
   return (
