@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
 import {
   Alert,
@@ -11,9 +10,6 @@ import {
 } from '@mui/material'
 import { ErrorBoundary, getErrorMessage } from 'react-error-boundary'
 
-import blogService from './services/blogs'
-import loginService from './services/login'
-
 import Home from './components/Home'
 import Footer from './components/Footer'
 import BlogList from './components/BlogList'
@@ -24,59 +20,10 @@ import SignOutButton from './components/SignOutButton'
 import AddBlogForm from './components/AddBlogForm'
 import PageNotFound from './components/PageNotFound'
 
-import { useNotification } from './hooks/useNotification'
-import { createNotificationObject } from './utils'
+import { useAuthenticatedUser } from './hooks/useAuthenticatedUser'
 
 const App = () => {
-  const { notify } = useNotification()
-
-  const [user, setUser] = useState(() => {
-    const loggedUserJSON = window.localStorage.getItem('loggedUser')
-    if (loggedUserJSON) {
-      const currentUser = JSON.parse(loggedUserJSON)
-      blogService.setToken(currentUser.token)
-      return currentUser
-    }
-    return null
-  })
-
-  const handleSignIn = async (credentials) => {
-    try {
-      const user = await loginService.login(credentials)
-
-      window.localStorage.setItem('loggedUser', JSON.stringify(user))
-      blogService.setToken(user.token)
-
-      setUser(user)
-
-      notify(
-        createNotificationObject(`Welcome ${user.name}!`, null),
-        'info',
-        1500
-      )
-    } catch {
-      notify(
-        createNotificationObject('Credentials are incorrect!', [
-          'Please try again.',
-        ]),
-        'error',
-        2000
-      )
-    }
-  }
-
-  const handleSignOut = () => {
-    notify(
-      createNotificationObject(`Goodbye ${user.name}!`, null),
-      'info',
-      1500
-    )
-
-    blogService.setToken(null)
-    setUser(null)
-
-    window.localStorage.removeItem('loggedUser')
-  }
+  const { user } = useAuthenticatedUser()
 
   return (
     <Container>
@@ -110,7 +57,7 @@ const App = () => {
               </Button>
             )}
 
-            {user && <SignOutButton handleSignOut={handleSignOut} />}
+            {user && <SignOutButton />}
           </Toolbar>
         </AppBar>
 
@@ -131,7 +78,7 @@ const App = () => {
             <Route path="/blogs" element={<BlogList />} />
             <Route path="/blogs/:id" element={<Blog />} />
             <Route path="/create" element={<AddBlogForm />} />
-            <Route path="/login" element={<SignInForm onSignIn={handleSignIn} />} />
+            <Route path="/login" element={<SignInForm />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </ErrorBoundary>

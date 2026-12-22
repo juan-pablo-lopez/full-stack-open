@@ -1,12 +1,16 @@
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@mui/material'
 
-const SignOutButton = ({ handleSignOut }) => {
+import { useAuthenticatedUser } from '../hooks/useAuthenticatedUser'
+
+const SignOutButton = () => {
   const navigate = useNavigate()
+
+  const { signOut } = useAuthenticatedUser()
 
   const handleClick = (event) => {
     event.preventDefault()
-    handleSignOut()
+    signOut()
     navigate('/blogs')
   }
 

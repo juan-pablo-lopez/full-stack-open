@@ -13,9 +13,13 @@ import {
 import PageNotFound from './PageNotFound'
 
 import { useBlogs } from '../hooks/useBlogs'
+import { useAuthenticatedUser } from '../hooks/useAuthenticatedUser'
 
 const Blog = () => {
   const { blogs, likeBlog, deleteBlog } = useBlogs()
+  const { user } = useAuthenticatedUser()
+  const decoded = user ? jwtDecode(user.token) : null
+
   const navigate = useNavigate()
   const id = useParams().id
   const blog = blogs.find((b) => b.id === id)
@@ -24,9 +28,6 @@ const Blog = () => {
     return <PageNotFound details="Requested blog does not exist!" />
   }
 
-  const loggedUserJSON = window.localStorage.getItem('loggedUser')
-  const currentUser = loggedUserJSON ? JSON.parse(loggedUserJSON) : null
-  const decoded = currentUser ? jwtDecode(currentUser.token) : null
   const createdByCurrentUser = Boolean(
     decoded?.id &&
     decoded?.username &&

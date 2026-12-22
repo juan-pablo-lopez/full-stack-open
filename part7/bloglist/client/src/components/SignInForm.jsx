@@ -2,19 +2,26 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { TextField, Button } from '@mui/material'
 
-const SignInForm = ({ onSignIn }) => {
+import { useAuthenticatedUser } from '../hooks/useAuthenticatedUser'
+
+const SignInForm = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+
+  const { signIn } = useAuthenticatedUser()
 
   const handleSubmit = async (event) => {
     event.preventDefault()
 
-    onSignIn({ username, password })
+    try {
+      await signIn({ username, password })
 
-    setUsername('')
-    setPassword('')
-
-    navigate('/blogs')
+      setUsername('')
+      setPassword('')
+      navigate('/blogs')
+    } catch {
+      console.log('Some error happened, so stay in the login form.')
+    }
   }
 
   const navigate = useNavigate()
