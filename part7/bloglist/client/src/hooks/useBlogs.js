@@ -46,21 +46,45 @@ export const useBlogs = () => {
     },
   })
 
-  /*
   const likeBlogMutation = useMutation({
-    mutationFn: increaseLike,
-    onSuccess: () => {
+    mutationFn: ({ id, content }) => {
+      return blogService.increaseLike(id, content)
+    },
+    onSuccess: (likedBlog) => {
       queryClient.invalidateQueries({ queryKey: ['blogs'] })
-    }
-    onError: () => {
       notify(
-        messageObject('Error trying to like a blog', ['Please try again']),
+        createNotificationObject(`Blog '${likedBlog.title}' liked!`, null),
         'success',
+        3000
+      )
+    },
+    onError: (_, variables) => {
+      notify(
+        createNotificationObject(`Error trying to like blog '${variables.title}'`, ['Please try again']),
+        'error',
         5000
       )
     }
   })
-  */
+
+  const deleteBlogMutation = useMutation({
+    mutationFn: ({ id }) => blogService.remove(id),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['blogs'] })
+      notify(
+        createNotificationObject(`Blog '${variables.title}' removed!`, null),
+        'success',
+        3000
+      )
+    },
+    onError: (_, variables) => {
+      notify(
+        createNotificationObject(`Error trying to delete blog '${variables.title}'`, ['Please try again']),
+        'error',
+        5000
+      )
+    }
+  })
 
   return {
     blogs: result.data ?? [],
@@ -69,7 +93,8 @@ export const useBlogs = () => {
       isError: result.isError,
       error: result.error,
     },
-    addBlogToDatabase: (content) => createBlogMutation.mutateAsync(content),
-    //like: (blog) => likeBlogMutation.mutate(blog)
+    addBlog: (content) => createBlogMutation.mutateAsync(content),
+    likeBlog: (id, title, content) => likeBlogMutation.mutateAsync({ id, title, content }),
+    deleteBlog: (id, title) => deleteBlogMutation.mutateAsync({ id, title })
   }
 }

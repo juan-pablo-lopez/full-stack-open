@@ -1,17 +1,44 @@
 import React from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Paper,
   List,
   ListItemButton,
   ListItemText,
-  Divider,
-  Typography,
+  Divider
 } from '@mui/material'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 
-const BlogList = ({ blogs }) => {
+import { useNotification } from '../hooks/useNotification'
+import { createNotificationObject } from '../utils'
+import { useBlogs } from '../hooks/useBlogs'
+
+const BlogList = () => {
+  const { blogs, status } = useBlogs()
+  const { notify } = useNotification()
   const sortedBlogs = [...blogs].sort((a, b) => b.likes - a.likes)
+
+  useEffect(() => {
+    if (status.isError) {
+      notify(
+        createNotificationObject(
+          'Failed to load blogs, please try again.',
+          null
+        ),
+        'error',
+        5000
+      )
+    } else if (status.isPending) {
+      notify(
+        createNotificationObject('Loading existing blogs, please wait.', null),
+        'info',
+        2500
+      )
+    }  
+  }, [status.isPending, status.isError, notify])
+
+
 
   return (
     <>

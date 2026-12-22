@@ -12,7 +12,10 @@ import {
 } from '@mui/material'
 import PageNotFound from './PageNotFound'
 
-const Blog = ({ blogs, likeBlog, removeBlog }) => {
+import { useBlogs } from '../hooks/useBlogs'
+
+const Blog = () => {
+  const { blogs, likeBlog, deleteBlog } = useBlogs()
   const navigate = useNavigate()
   const id = useParams().id
   const blog = blogs.find((b) => b.id === id)
@@ -31,18 +34,28 @@ const Blog = ({ blogs, likeBlog, removeBlog }) => {
     blog.user.username === decoded.username
   )
 
-  const increaseLikes = (event) => {
+  const handleLike = async (event) => {
     event.preventDefault()
 
-    likeBlog(blog)
+    try {
+      await likeBlog(blog.id, blog.title, { likes: blog.likes + 1 })
+    } catch {
+      console.log(`An error happened liking '${blog.title}', notification already displayed by hook.`)
+    }
   }
 
-  const handleRemoveBlog = (event) => {
+  const handleRemove = async (event) => {
     event.preventDefault()
+    if (!window.confirm(`Remove '${blog.title}' entry?`)) {
+      return
+    }
 
-    removeBlog(blog)
-
-    navigate('/blogs')
+    try {
+      await deleteBlog(blog.id, blog.title)
+      navigate('/blogs')
+    } catch {
+      console.log(`An error happened deleting '${blog.title}', notification already displayed by hook.`)
+    }
   }
 
   return (
@@ -97,7 +110,7 @@ const Blog = ({ blogs, likeBlog, removeBlog }) => {
                   <Button
                     variant="outlined"
                     size="small"
-                    onClick={increaseLikes}
+                    onClick={handleLike}
                   >
                     Like
                   </Button>
@@ -107,7 +120,7 @@ const Blog = ({ blogs, likeBlog, removeBlog }) => {
                       variant="outlined"
                       color="error"
                       size="small"
-                      onClick={handleRemoveBlog}
+                      onClick={handleRemove}
                     >
                       Remove
                     </Button>

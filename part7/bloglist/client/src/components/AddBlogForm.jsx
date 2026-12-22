@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { TextField, Button } from '@mui/material'
 
-const AddBlogForm = ({ createBlogEntry }) => {
+import { useBlogs } from '../hooks/useBlogs'
+
+const AddBlogForm = () => {
+  const { addBlog } = useBlogs()
   const navigate = useNavigate()
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
@@ -16,11 +19,11 @@ const AddBlogForm = ({ createBlogEntry }) => {
       title: title,
       author: author,
       url: url,
-      likes: likes,
+      likes: Number(likes)
     }
 
     try {
-      await createBlogEntry(blog)
+      await addBlog(blog)
 
       setTitle('')
       setAuthor('')

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
 import {
   Alert,
@@ -26,10 +26,9 @@ import PageNotFound from './components/PageNotFound'
 
 import { useNotification } from './hooks/useNotification'
 import { createNotificationObject } from './utils'
-import { useBlogs } from './hooks/useBlogs'
 
 const App = () => {
-  const { notify, clearNotification } = useNotification()
+  const { notify } = useNotification()
 
   const [user, setUser] = useState(() => {
     const loggedUserJSON = window.localStorage.getItem('loggedUser')
@@ -40,28 +39,6 @@ const App = () => {
     }
     return null
   })
-
-  const { blogs, status, addBlogToDatabase } = useBlogs()
-
-  useEffect(() => {
-    if (status.isPending) {
-      notify(
-        createNotificationObject('Loading existing blogs, please wait.', null),
-        'info'
-      )
-    } else if (status.isError) {
-      notify(
-        createNotificationObject(
-          'Failed to load blogs, please try again.',
-          null
-        ),
-        'error',
-        5000
-      )
-    } else {
-      clearNotification()
-    }
-  }, [status.isPending, status.isError, notify, clearNotification])
 
   const handleSignIn = async (credentials) => {
     try {
@@ -99,67 +76,6 @@ const App = () => {
     setUser(null)
 
     window.localStorage.removeItem('loggedUser')
-  }
-
-  const likeBlog = async (likedBlog) => {
-    try {
-      const updatedBlog = await blogService.increaseLike(likedBlog.id, {
-        likes: likedBlog.likes + 1,
-      })
-
-      console.log(updatedBlog)
-      /*setBlogs((previousBlogs) =>
-        previousBlogs.map((blog) =>
-          blog.id === updatedBlog.id ? updatedBlog : blog
-        )
-      )*/
-
-      notify(
-        createNotificationObject(`Blog '${likedBlog.title}' liked!`, null),
-        'success',
-        2000
-      )
-    } catch {
-      notify(
-        createNotificationObject('Error trying to like a blog', [
-          'Please try again.',
-        ]),
-        'error',
-        2500
-      )
-    }
-  }
-
-  const removeBlog = async (blogToRemove) => {
-    if (!window.confirm(`Remove '${blogToRemove.title}' entry?`)) {
-      return
-    }
-
-    try {
-      await blogService.remove(blogToRemove.id)
-      /*setBlogs((previousBlogs) =>
-        previousBlogs.filter((b) => b.id !== blogToRemove.id)
-      )*/
-
-      notify(
-        createNotificationObject(`Blog '${blogToRemove.title}' removed!`, null),
-        'success',
-        1000
-      )
-    } catch {
-      notify(
-        createNotificationObject(
-          `An error happened while removing entry for ${blogToRemove.title}.`,
-          null
-        ),
-        'error',
-        1500
-      )
-    }
-  }
-
-  const createBlogEntry = (blog) => {
-    return addBlogToDatabase(blog)
   }
 
   return (
@@ -212,25 +128,10 @@ const App = () => {
         >
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/blogs" element={<BlogList blogs={blogs} />} />
-            <Route
-              path="/blogs/:id"
-              element={
-                <Blog
-                  blogs={blogs}
-                  likeBlog={likeBlog}
-                  removeBlog={removeBlog}
-                />
-              }
-            />
-            <Route
-              path="/create"
-              element={<AddBlogForm createBlogEntry={createBlogEntry} />}
-            />
-            <Route
-              path="/login"
-              element={<SignInForm onSignIn={handleSignIn} />}
-            />
+            <Route path="/blogs" element={<BlogList />} />
+            <Route path="/blogs/:id" element={<Blog />} />
+            <Route path="/create" element={<AddBlogForm />} />
+            <Route path="/login" element={<SignInForm onSignIn={handleSignIn} />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </ErrorBoundary>
