@@ -14,6 +14,8 @@ import Home from './components/Home'
 import Footer from './components/Footer'
 import BlogList from './components/BlogList'
 import Blog from './components/Blog'
+import UserList from './components/UserList'
+import User from './components/User'
 import Notification from './components/Notification'
 import SignInForm from './components/SignInForm'
 import SignOutButton from './components/SignOutButton'
@@ -43,6 +45,10 @@ const App = () => {
 
             <Button color="inherit" component={Link} to="/blogs">
               Blogs
+            </Button>
+
+            <Button color="inherit" component={Link} to="/users">
+              Users
             </Button>
 
             {user && (
@@ -77,6 +83,8 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/blogs" element={<BlogList />} />
             <Route path="/blogs/:id" element={<Blog />} />
+            <Route path="/users" element={<UserList />} />
+            <Route path="/users/:id" element={<User />} />
             <Route path="/create" element={<AddBlogForm />} />
             <Route path="/login" element={<SignInForm />} />
             <Route path="*" element={<PageNotFound />} />

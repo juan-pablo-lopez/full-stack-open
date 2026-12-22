@@ -8,9 +8,30 @@ usersRouter.get('/', async (request, response) => {
     title: 1,
     author: 1,
     url: 1,
+    likes: 1
   })
 
   response.json(users)
+})
+
+// GET by Id
+usersRouter.get('/:id', async (request, response, next) => {
+  try {
+    const user = await User.findById(request.params.id).populate('blogs', {
+      title: 1,
+      author: 1,
+      url: 1,
+      likes: 1
+    })
+
+    if (user) {
+      response.json(user)
+    } else {
+      response.status(404).end()
+    }
+  } catch (exception) {
+    next(exception)
+  }
 })
 
 // POST
