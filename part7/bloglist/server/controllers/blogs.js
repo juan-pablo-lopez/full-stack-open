@@ -1,20 +1,22 @@
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
+const Comment = require('../models/comment')
 const middleware = require('../utils/middleware')
 
 // GET all
 blogsRouter.get('/', async (request, response) => {
-  const blogs = await Blog.find({}).populate('user', { username: 1, name: 1 })
+  const blogs = await Blog.find({})
+    .populate('user', { username: 1, name: 1 })
+    .populate('comments', { content: 1 })
   response.json(blogs)
 })
 
 // GET by Id
 blogsRouter.get('/:id', async (request, response, next) => {
   try {
-    const blog = await Blog.findById(request.params.id).populate('user', {
-      username: 1,
-      name: 1,
-    })
+    const blog = await Blog.findById(request.params.id)
+      .populate('user', { username: 1, name: 1 })
+      .populate('comments', { content: 1 })
 
     if (blog) {
       response.json(blog)
@@ -176,5 +178,40 @@ blogsRouter.patch(
     }
   }
 )
+
+// POST - Comment
+blogsRouter.post('/:id/comments', middleware.userExtractor, async (request, response, next) => {
+  if (!request.token || !request.user) {
+    return response.status(401).json({ error: 'Invalid session.' })
+  }
+
+  try {
+    const user = request.user
+    if (!user) {
+      return response.status(401).json({ error: 'Missing or invalid userId.' })
+    }
+
+    const blog = await Blog.findById(request.params.id)
+    if (!blog) {
+      return response.status(404).json({ error: 'Blog not found.' })
+    }
+
+    const body = request.body
+
+    const comment = new Comment({
+      content: body.content,
+      blog: blog._id,
+    })
+
+    const savedComment = await comment.save()
+    blog.comments = blog.comments.concat(savedComment._id)
+    await blog.save()
+
+    response.status(201).json(savedComment)
+  } catch (exception) {
+    next(exception)
+  }
+
+})
 
 module.exports = blogsRouter

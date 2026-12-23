@@ -86,6 +86,25 @@ export const useBlogs = () => {
     }
   })
 
+  const addCommentMutation = useMutation({
+    mutationFn: ({ id, content }) => blogService.comment(id, content),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['blogs'] })
+      notify(
+        createNotificationObject('Comment added!', null),
+        'success',
+        3000
+      )
+    },
+    onError: () => {
+      notify(
+        createNotificationObject('Error trying to add comment', ['Please try again']),
+        'error',
+        5000
+      )
+    }
+  })
+
   return {
     blogs: result.data ?? [],
     status: {
@@ -95,6 +114,7 @@ export const useBlogs = () => {
     },
     addBlog: (content) => createBlogMutation.mutateAsync(content),
     likeBlog: (id, title, content) => likeBlogMutation.mutateAsync({ id, title, content }),
-    deleteBlog: (id, title) => deleteBlogMutation.mutateAsync({ id, title })
+    deleteBlog: (id, title) => deleteBlogMutation.mutateAsync({ id, title }),
+    addComment: (id, content) => addCommentMutation.mutateAsync({ id, content })
   }
 }

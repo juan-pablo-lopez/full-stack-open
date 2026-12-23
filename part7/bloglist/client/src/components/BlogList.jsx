@@ -58,8 +58,10 @@ const BlogList = () => {
                 <ListItemText
                   primary={blog.title}
                   secondary={`by ${blog.author}`}
-                  primarytypographyprops={{
-                    fontWeight: 600,
+                  slotProps={{
+                    primary: {
+                      sx: { fontWeight: 600 }
+                    }
                   }}
                 />
                 <ChevronRightIcon color="action" />

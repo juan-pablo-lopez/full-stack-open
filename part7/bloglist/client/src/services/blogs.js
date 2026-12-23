@@ -38,4 +38,13 @@ const remove = async (id) => {
   await axios.delete(`${baseUrl}/${id}`, config)
 }
 
-export default { setToken, getAll, post, increaseLike, remove }
+const comment = async (id, content) => {
+  const config = {
+    headers: { Authorization: token },
+  }
+
+  const response = await axios.post(`${baseUrl}/${id}/comments`, { content }, config)
+  return response.data
+}
+
+export default { setToken, getAll, post, increaseLike, remove, comment }

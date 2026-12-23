@@ -1,3 +1,4 @@
+import React, { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { jwtDecode } from 'jwt-decode'
 import {
@@ -7,8 +8,10 @@ import {
   CardContent,
   Divider,
   Link,
+  ListItemText,
   Stack,
-  Typography,
+  TextField,
+  Typography
 } from '@mui/material'
 import PageNotFound from './PageNotFound'
 
@@ -16,7 +19,9 @@ import { useBlogs } from '../hooks/useBlogs'
 import { useAuthenticatedUser } from '../hooks/useAuthenticatedUser'
 
 const Blog = () => {
-  const { blogs, likeBlog, deleteBlog } = useBlogs()
+  const [showCommentForm, setShowCommentForm] = useState(false)
+  const [commentText, setCommentText] = useState('')
+  const { blogs, likeBlog, deleteBlog, addComment } = useBlogs()
   const { user } = useAuthenticatedUser()
   const decoded = user ? jwtDecode(user.token) : null
 
@@ -27,6 +32,8 @@ const Blog = () => {
   if (!blog) {
     return <PageNotFound details="Requested blog does not exist!" />
   }
+
+  const hasComments = blog.comments.length > 0
 
   const createdByCurrentUser = Boolean(
     decoded?.id &&
@@ -56,6 +63,28 @@ const Blog = () => {
       navigate('/blogs')
     } catch {
       console.log(`An error happened deleting '${blog.title}', notification already displayed by hook.`)
+    }
+  }
+
+  const handleCancelComment = (event) => {
+    event.preventDefault()
+
+    const cancel = showCommentForm
+    setShowCommentForm(!showCommentForm)
+    if (cancel) {
+      setCommentText('')
+    }
+  }
+
+  const handleAddComment = async (event) => {
+    event.preventDefault()
+
+    try {
+      await addComment(blog.id, commentText)
+      setCommentText('')
+      setShowCommentForm(false)
+    } catch {
+      console.log(`An error happened adding a comment to '${blog.title}', notification already displayed by hook.`)
     }
   }
 
@@ -101,24 +130,64 @@ const Blog = () => {
             {decoded && (
               <>
                 <Divider />
+
+                {showCommentForm && (<Stack
+                  direction="row"
+                  spacing={2}
+                  sx={{
+                    alignItems: 'center',
+                    justifyContent: 'flex-end',
+                    flexWrap: 'wrap'
+                  }}
+                >
+                  <TextField
+                    label="Enter your comment"
+                    multiline
+                    minRows={2}
+                    maxRows={5}
+                    fullWidth
+                    value={commentText}
+                    onChange={(event) => setCommentText(event.target.value)}
+                  />
+                </Stack>)}
+
                 <Stack
                   direction="row"
                   spacing={2}
-                  alignitems="center"
-                  justifycontent="space-between"
-                  flexwrap="wrap"
+                  sx={{
+                    alignItems: 'center',
+                    justifyContent: 'flex-start',
+                    flexWrap: 'wrap'
+                  }}
                 >
+                  {showCommentForm && (<Button
+                    variant="contained"
+                    size="small"
+                    disabled={!commentText.trim()}
+                    onClick={handleAddComment}
+                  >
+                    Add comment
+                  </Button>)}
                   <Button
+                    variant="outlined"
+                    color={ showCommentForm ? 'error' : 'info' }
+                    size="small"
+                    onClick={handleCancelComment}
+                  >
+                    {showCommentForm ? 'Cancel' : 'Comment'}
+                  </Button>
+
+                  {!showCommentForm &&(<Button
                     variant="outlined"
                     size="small"
                     onClick={handleLike}
                   >
                     Like
-                  </Button>
+                  </Button>)}
 
-                  {createdByCurrentUser && (
+                  {!showCommentForm && createdByCurrentUser && (
                     <Button
-                      variant="outlined"
+                      variant="contained"
                       color="error"
                       size="small"
                       onClick={handleRemove}
@@ -127,6 +196,30 @@ const Blog = () => {
                     </Button>
                   )}
                 </Stack>
+
+              </>
+            )}
+
+            {hasComments && (
+              <>
+                <Divider />
+                <h3>Comments:</h3>
+                <Card variant="outlined" sx={{ mt: 2, maxWidth: 700 }}>
+
+                  <CardContent>
+                    <Stack spacing={2}>
+                      {blog.comments.map((comment, index) => (
+                        <React.Fragment key={comment.id}>
+                          {index > 0 && <Divider />}
+                          <ListItemText
+                            primary={`${comment.content}`}
+                          />
+                        </React.Fragment>
+                      ))}
+                    </Stack>
+                  </CardContent>
+
+                </Card>
               </>
             )}
           </Stack>
