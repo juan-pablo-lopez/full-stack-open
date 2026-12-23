@@ -204,15 +204,16 @@ const Blog = () => {
               <>
                 <Divider />
                 <h3>Comments:</h3>
-                <Card variant="outlined" sx={{ mt: 2, maxWidth: 700 }}>
+                <Card sx={{ border: 'none', boxShadow: 'none', mt: 2, maxWidth: 700 }}>
 
-                  <CardContent>
-                    <Stack spacing={2}>
+                  <CardContent sx={{ py: 1, '&:last-child': { pb: 0 } }}>
+                    <Stack spacing={0}>
                       {blog.comments.map((comment, index) => (
                         <React.Fragment key={comment.id}>
                           {index > 0 && <Divider />}
                           <ListItemText
                             primary={`${comment.content}`}
+                            sx={{ my: 0.75 }}
                           />
                         </React.Fragment>
                       ))}
