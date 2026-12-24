@@ -5,16 +5,26 @@ import {
   CardContent,
   Divider,
   ListItemText,
-  Stack
+  Stack,
+  Typography
 } from '@mui/material'
 import PageNotFound from './PageNotFound'
 
 import { useUsers } from '../hooks/useUsers'
 
 const Blog = () => {
-  const { users } = useUsers()
+  const { users, status } = useUsers()
 
   const id = useParams().id
+
+  if (status.isPending) {
+    return <Typography>Loading blog...</Typography>
+  }
+
+  if (status.isError) {
+    return <Typography color="error">Error loading blogs.</Typography>
+  }
+
   const user = users.find((b) => b.id === id)
 
   if (!user) {

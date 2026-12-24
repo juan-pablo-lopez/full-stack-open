@@ -35,7 +35,7 @@ test.describe("Error boundary", () => {
   }) => {
     await page.goto(`/blogs/${BROKEN_BLOG_ID}`)
 
-    await expect(page.getByText(/something went wrong/i)).toBeVisible()
+    await expect(page.getByText(/Oops! Something is not working as expected./i)).toBeVisible() // Updating for my actual message
   })
 
   test("the navigation bar stays outside the error boundary and remains usable", async ({
@@ -46,11 +46,11 @@ test.describe("Error boundary", () => {
     // ErrorBoundary (App.jsx) is not keyed to the route, so once it catches
     // an error it keeps rendering its fallback even after the URL changes.
     // The nav bar itself, rendered outside the boundary, is what stays usable.
-    const blogsLink = page.getByRole("link", { name: "blogs", exact: true })
+    const blogsLink = page.getByRole("link", { name: "Blogs", exact: true }) // Updating case in entry (blogs -> Blogs)
     await expect(blogsLink).toBeVisible()
 
     await blogsLink.click()
 
-    await expect(page).toHaveURL("/")
+    await expect(page).toHaveURL("/blogs") // My implementation has a home page in /, and the blog list is in /blogs
   })
 })

@@ -4,7 +4,6 @@ const commentSchema = new mongoose.Schema({
   content: {
     type: String,
     required: true,
-    unique: true,
     minlength: 10
   },
   blog: {

@@ -21,12 +21,21 @@ import { useAuthenticatedUser } from '../hooks/useAuthenticatedUser'
 const Blog = () => {
   const [showCommentForm, setShowCommentForm] = useState(false)
   const [commentText, setCommentText] = useState('')
-  const { blogs, likeBlog, deleteBlog, addComment } = useBlogs()
+  const { blogs, status, likeBlog, deleteBlog, addComment } = useBlogs()
   const { user } = useAuthenticatedUser()
   const decoded = user ? jwtDecode(user.token) : null
 
   const navigate = useNavigate()
   const id = useParams().id
+
+  if (status.isPending) {
+    return <Typography>Loading blog...</Typography>
+  }
+
+  if (status.isError) {
+    return <Typography color="error">Error loading blogs.</Typography>
+  }
+
   const blog = blogs.find((b) => b.id === id)
 
   if (!blog) {

@@ -5,6 +5,7 @@ import { createNotificationObject } from '../utils'
 
 import blogService from '../services/blogs'
 import loginService from '../services/login'
+import { getUser, saveUser, removeUser } from '../services/persistentUser'
 
 const AuthenticatedUserContext = createContext(null)
 
@@ -12,14 +13,15 @@ export default AuthenticatedUserContext
 
 export const AuthenticatedUserContextProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    const loggedUserJSON = window.localStorage.getItem('loggedUser')
-    if (loggedUserJSON) {
-      const currentUser = JSON.parse(loggedUserJSON)
+    const currentUser = getUser()
+
+    if (currentUser) {
       blogService.setToken(currentUser.token)
-      return currentUser
     }
-    return null
+
+    return currentUser
   })
+  
 
   const { notify } = useNotification()
 
@@ -27,7 +29,7 @@ export const AuthenticatedUserContextProvider = ({ children }) => {
     try {
       const user = await loginService.login(credentials)
 
-      window.localStorage.setItem('loggedUser', JSON.stringify(user))
+      saveUser(user)
       blogService.setToken(user.token)
       setUser(user)
 
@@ -46,7 +48,7 @@ export const AuthenticatedUserContextProvider = ({ children }) => {
 
     blogService.setToken(null)
     setUser(null)
-    window.localStorage.removeItem('loggedUser')
+    removeUser()
   }
 
   return (

@@ -23,19 +23,19 @@ export const createBlogViaApi = async (request, token, blog) => {
 }
 
 export const login = async (page, { username, password }) => {
-  await page.getByRole('link', { name: 'login', exact: true }).click()
+  await page.getByRole('link', { name: 'Sign In', exact: true }).click()
   const inputs = page.locator('form input')
   await inputs.nth(0).fill(username)
   await inputs.nth(1).fill(password)
-  await page.getByRole('button', { name: 'login' }).click()
-  await page.getByRole('button', { name: 'logout' }).waitFor()
+  await page.getByRole('button', { name: 'Sign In' }).click()
+  await page.getByRole('button', { name: 'Sign Out' }).waitFor()
 }
 
 export const createBlog = async (page, { title, author, url }) => {
-  await page.getByRole('link', { name: 'new blog', exact: true }).click()
+  await page.getByRole('link', { name: 'New Blog', exact: true }).click()
   const inputs = page.locator('form input')
   await inputs.nth(0).fill(title)
   await inputs.nth(1).fill(author)
   await inputs.nth(2).fill(url)
-  await page.getByRole('button', { name: 'create' }).click()
+  await page.getByRole('button', { name: 'Add' }).click()
 }

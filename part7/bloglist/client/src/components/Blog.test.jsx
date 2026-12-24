@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import jwt from 'jsonwebtoken'
 import Blog from './Blog'
 
+import { saveUser, removeUser } from '../services/persistentUser'
+
 const items = [
   {
     title: '2025 LLM Year in Review',
@@ -34,7 +36,7 @@ const otherUserItems = [
 
 describe('When user is not logged in', () => {
   beforeEach(() => {
-    window.localStorage.clear()
+    removeUser()
   })
 
   test('Details are present, buttons are not', async () => {
@@ -70,7 +72,7 @@ describe('When user is logged in', () => {
       token,
     }
 
-    window.localStorage.setItem('loggedUser', JSON.stringify(loggedUser))
+    saveUser(JSON.stringify(loggedUser))
   })
 
   test('Number of clicks is recorded accurately', async () => {
@@ -136,6 +138,6 @@ describe('When user is logged in', () => {
   })
 
   afterEach(() => {
-    window.localStorage.clear()
+    removeUser()
   })
 })

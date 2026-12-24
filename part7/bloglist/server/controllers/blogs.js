@@ -204,14 +204,15 @@ blogsRouter.post('/:id/comments', middleware.userExtractor, async (request, resp
     })
 
     const savedComment = await comment.save()
-    blog.comments = blog.comments.concat(savedComment._id)
-    await blog.save()
+    await Blog.findByIdAndUpdate(
+      blog._id,
+      { $push: { comments: savedComment._id } }
+    )
 
     response.status(201).json(savedComment)
   } catch (exception) {
     next(exception)
   }
-
 })
 
 module.exports = blogsRouter
