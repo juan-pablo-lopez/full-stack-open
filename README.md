@@ -50,6 +50,18 @@ part2/
 part14/
 ```
 
+**NOTE**: starting **part 6**, because of the requirement to have an independent repository, besides the corresponding folder in the monorepo, there is a corresponding repo, following the same name as this, but adding `-part#` at the end. So, for example, code for **part 6** is located in
+
+```text
+part6/
+````
+
+and also in
+
+```text
+https://github.com/juan-pablo-lopez/full-stack-open-part6
+```
+
 Applications and exercise sets are organized underneath their corresponding part.
 
 The repository intentionally follows the structure recommended by the course so that the exercises remain easy to identify and submit.
@@ -133,7 +145,7 @@ The repository intentionally follows the structure recommended by the course so 
   * React Query / server state
   * Exercises
 
-* [ ] **Part 7: React router, custom hooks and more `IN PROGRESS`**
+* [x] **Part 7: React router, custom hooks and more**
 
   * Custom hooks
   * Vite
@@ -145,7 +157,7 @@ The repository intentionally follows the structure recommended by the course so 
 
 ### Extensions
 
-* [ ] **Part 8: GraphQL `PLANNED`**
+* [ ] **Part 8: GraphQL `IN PROGRESS`**
 
   * GraphQL
   * Apollo Server
@@ -154,8 +166,7 @@ The repository intentionally follows the structure recommended by the course so 
   * Subscriptions
   * Exercises
 
-<!--
-* [ ] **Part 9: TypeScript**
+* [ ] **Part 9: TypeScript `PLANNED`**
 
   * TypeScript fundamentals
   * Typing React applications
@@ -163,6 +174,7 @@ The repository intentionally follows the structure recommended by the course so 
   * Full-stack TypeScript
   * Exercises
 
+<!--
 * [ ] **Part 10: React Native**
 
   * React Native
@@ -271,11 +283,25 @@ The intention is **not** to duplicate the course material, but to keep a concise
 * Explored asynchronous UI behavior and reliable E2E test synchronization.
 * Refined the interface using Material UI components.
 
-### Next: Part 6 – State Management
+### 2026-12-06 – Part 6 completed
 
-* The course has moved to a separate platform: [Full Stack Open – State Management](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-state-management).
-* Created an account on the new platform.
-* Coursework and exercises not yet started.
+* Completed exercises 6.1–6.27: Advanced state management.
+* Practiced Redux and Zustand, exploring different approaches to managing shared application state.
+* Worked with React Query (TanStack Query) and the distinction between client state and server state.
+* Refactored application state management, moving away from component-level state and prop drilling toward more appropriate shared-state solutions.
+* Compared the trade-offs of different state management approaches and when each is useful.
+* Consolidated the work in a standalone repository for Part 6: [full-stack-open-part6](https://github.com/juan-pablo-lopez/full-stack-open-part6).
+
+### 2026-12-23 – Part 7 completed
+
+* Completed the Part 7 exercises: React Router, custom hooks and more.
+* Extended the Bloglist application with new views and navigation, including user profiles and blog-specific pages.
+* Practiced React Router, custom hooks, code organization, and the use of Context alongside TanStack Query for managing shared client state and server state.
+* Refactored the application to separate responsibilities more clearly, keeping server data in the query cache, shared authentication and notification state in Context, and local UI state in components.
+* Implemented persistent user authentication, comments, error boundaries, and not-found views.
+* Expanded the Playwright end-to-end test suite to cover user views, navigation, error handling, and application behavior. All 17 tests pass.
+* Added GitHub Actions to run the Playwright tests automatically, including the configuration needed to run the application in CI without a local `.env` file.
+* Submitted the final exercise and received confirmation that the answer was correct.
 
 ---
 
